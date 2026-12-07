@@ -1,5 +1,4 @@
 const { create } = require('youtube-dl-exec');
-const youtubedl = create(process.env.YTDLP_PATH || 'yt-dlp');
 
 require('dotenv').config();
 
@@ -65,14 +64,23 @@ const extractLimiter = rateLimit({
   message: { success: false, error: 'Too many requests, please try again later.' }
 });
 
-// Locate the yt-dlp binary bundled by youtube-dl-exec
+// Locate yt-dlp binary across Render env/path, bundled binaries, and system PATH
 function getYtDlpPath() {
+  if (process.env.YTDLP_PATH && fs.existsSync(process.env.YTDLP_PATH)) {
+    return process.env.YTDLP_PATH;
+  }
+
+  const renderBinary = '/opt/render/project/bin/yt-dlp';
   const winBinary = path.join(__dirname, '../node_modules/youtube-dl-exec/bin/yt-dlp.exe');
   const unixBinary = path.join(__dirname, '../node_modules/youtube-dl-exec/bin/yt-dlp');
+
+  if (fs.existsSync(renderBinary)) return renderBinary;
   if (fs.existsSync(winBinary)) return winBinary;
   if (fs.existsSync(unixBinary)) return unixBinary;
   return 'yt-dlp';
 }
+
+const youtubedl = create(getYtDlpPath());
 
 // Validate URL to ensure it is a valid http/https link
 function isValidHttpUrl(input) {
@@ -90,7 +98,8 @@ app.get('/health', (req, res) => {
     status: 'ok',
     uptime: Math.floor(process.uptime()),
     timestamp: new Date().toISOString(),
-    cookiesLoaded: Boolean(getCookiesFilePath())
+    cookiesLoaded: Boolean(getCookiesFilePath()),
+    ytDlpPath: getYtDlpPath()
   });
 });
 
@@ -178,6 +187,10 @@ app.get('/api/download', (req, res) => {
     ytProcess.stdout.pipe(res);
   });
 
+  ytProcess.stdout.on('error', (err) => {
+    console.error('[yt-dlp stdout error]:', err.message);
+  });
+
   ytProcess.stderr.on('data', (errData) => {
     const msg = errData.toString().trim();
     if (msg) {
@@ -213,6 +226,7 @@ const server = app.listen(PORT, () => {
   console.log(`[SaveClip Server] Running on http://localhost:${PORT} (${process.env.NODE_ENV || 'development'})`);
   console.log(`[SaveClip Server] CORS Origin: ${CORS_ORIGIN} | Rate Limit: ${RATE_LIMIT_MAX_REQUESTS} req / ${RATE_LIMIT_WINDOW_MS / 1000}s`);
   console.log(`[SaveClip Server] Cookies file: ${activeCookies ? 'Loaded' : 'Not configured (public mode)'}`);
+  console.log(`[SaveClip Server] yt-dlp binary: ${getYtDlpPath()}`);
 });
 
 // Clean Shutdown (closes active connections safely when stopping or redeploying)
