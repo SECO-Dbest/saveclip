@@ -1,4 +1,5 @@
-const youtubedl = require('youtube-dl-exec');
+const { create } = require('youtube-dl-exec');
+const youtubedl = create(process.env.YTDLP_PATH || 'yt-dlp');
 const { getCookiesFilePath } = require('../cookies');
 
 function formatDuration(seconds) {
@@ -88,7 +89,7 @@ async function extractTikTok(url) {
       links
     };
   } catch (err) {
-    console.error('[TikTok Engine Error]:', err.message);
+    console.error('[TikTok Engine Error]:', err.stderr || err.shortMessage || err.message || err);
     throw new Error('Failed to extract TikTok video. Ensure the link is public and valid.');
   }
 }
