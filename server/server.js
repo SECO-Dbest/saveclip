@@ -1,3 +1,6 @@
+const { create } = require('youtube-dl-exec');
+const youtubedl = create(process.env.YTDLP_PATH || 'yt-dlp');
+
 require('dotenv').config();
 
 const express = require('express');
