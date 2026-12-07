@@ -1,0 +1,23 @@
+# Dependencies & OS-specific binaries
+node_modules/
+npm-debug.log*
+
+# Secrets & session cookies (mount via runtime secrets or volumes instead)
+.env
+.env.*
+cookies.txt
+*.cookies.txt
+
+# Git & IDE metadata
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Local test media & logs
+*.mp4
+*.mp3
+*.webm
+*.part
+*.log
+logs/

@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: saveclip-app
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      - redis
+    networks:
+      - saveclip-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: saveclip-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - saveclip-net
+
+networks:
+  saveclip-net:
+    driver: bridge
