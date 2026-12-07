@@ -1,5 +1,24 @@
-const youtubedl = require('youtube-dl-exec');
+const { create } = require('youtube-dl-exec');
+const fs = require('fs');
+const path = require('path');
 const { getCookiesFilePath } = require('../cookies');
+
+function resolveYtDlpBinary() {
+  if (process.env.YTDLP_PATH && fs.existsSync(process.env.YTDLP_PATH)) {
+    return process.env.YTDLP_PATH;
+  }
+
+  const renderBinary = '/opt/render/project/bin/yt-dlp';
+  const winBinary = path.join(__dirname, '../../node_modules/youtube-dl-exec/bin/yt-dlp.exe');
+  const unixBinary = path.join(__dirname, '../../node_modules/youtube-dl-exec/bin/yt-dlp');
+
+  if (fs.existsSync(renderBinary)) return renderBinary;
+  if (fs.existsSync(winBinary)) return winBinary;
+  if (fs.existsSync(unixBinary)) return unixBinary;
+  return 'yt-dlp';
+}
+
+const youtubedl = create(resolveYtDlpBinary());
 
 function formatDuration(seconds) {
   if (!seconds) return '00:00';
@@ -83,7 +102,7 @@ async function extractInstagram(url) {
       links
     };
   } catch (err) {
-    console.error('[Instagram Engine Error]:', err.message);
+    console.error('[Instagram Engine Error]:', err.stderr || err.shortMessage || err.message || err);
     throw new Error('Failed to extract Instagram media. Ensure the post is public or provide a valid cookies.txt file.');
   }
 }
