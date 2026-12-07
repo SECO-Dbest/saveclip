@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SaveClip — Free HD Social Media Video Downloader</title>
-  <meta name="description" content="Download high quality videos from Instagram, TikTok, YouTube, and X/Twitter fast and free.">
+  <meta name="description" content="Download high quality videos from TikTok, Instagram, X/Twitter, Pinterest, and Facebook fast and free.">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -100,7 +100,7 @@
         <span class="bg-gradient-to-r from-brand-blue via-purple-400 to-brand-purple bg-clip-text text-transparent">In Full HD & MP3 Instant</span>
       </h1>
       <p class="text-zinc-400 text-base sm:text-lg">
-        Fast, free, and secure media downloader for Instagram, TikTok, YouTube, and X/Twitter without watermark.
+        Fast, free, and secure media downloader for TikTok, Instagram, X/Twitter, Pinterest, and Facebook without watermark.
       </p>
     </section>
 
@@ -191,17 +191,20 @@
     <section class="mt-16 text-center w-full">
       <p class="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-6">Supported Platforms</p>
       <div class="flex flex-wrap items-center justify-center gap-8 sm:gap-12 opacity-60">
-        <div class="flex items-center gap-2 font-semibold text-lg text-zinc-400 hover:text-pink-500 hover:opacity-100 transition cursor-pointer">
-          <i class="fa-brands fa-instagram text-2xl"></i> Instagram
-        </div>
         <div class="flex items-center gap-2 font-semibold text-lg text-zinc-400 hover:text-cyan-400 hover:opacity-100 transition cursor-pointer">
           <i class="fa-brands fa-tiktok text-2xl"></i> TikTok
         </div>
-        <div class="flex items-center gap-2 font-semibold text-lg text-zinc-400 hover:text-red-500 hover:opacity-100 transition cursor-pointer">
-          <i class="fa-brands fa-youtube text-2xl"></i> YouTube
+        <div class="flex items-center gap-2 font-semibold text-lg text-zinc-400 hover:text-pink-500 hover:opacity-100 transition cursor-pointer">
+          <i class="fa-brands fa-instagram text-2xl"></i> Instagram
         </div>
         <div class="flex items-center gap-2 font-semibold text-lg text-zinc-400 hover:text-sky-400 hover:opacity-100 transition cursor-pointer">
           <i class="fa-brands fa-x-twitter text-2xl"></i> X / Twitter
+        </div>
+        <div class="flex items-center gap-2 font-semibold text-lg text-zinc-400 hover:text-rose-500 hover:opacity-100 transition cursor-pointer">
+          <i class="fa-brands fa-pinterest text-2xl"></i> Pinterest
+        </div>
+        <div class="flex items-center gap-2 font-semibold text-lg text-zinc-400 hover:text-blue-500 hover:opacity-100 transition cursor-pointer">
+          <i class="fa-brands fa-facebook text-2xl"></i> Facebook
         </div>
       </div>
     </section>
@@ -213,7 +216,7 @@
         <div class="glass-card p-6 rounded-2xl relative text-center">
           <div class="w-12 h-12 rounded-xl bg-brand-blue/10 border border-brand-blue/20 text-brand-blue font-bold text-lg flex items-center justify-center mx-auto mb-4">1</div>
           <h3 class="font-bold text-white mb-2">Copy Video Link</h3>
-          <p class="text-zinc-400 text-sm">Open Instagram, TikTok, YouTube, or X and copy the link of your favorite clip.</p>
+          <p class="text-zinc-400 text-sm">Open TikTok, Instagram, X/Twitter, Pinterest, or Facebook and copy the link of your favorite clip.</p>
         </div>
         <div class="glass-card p-6 rounded-2xl relative text-center">
           <div class="w-12 h-12 rounded-xl bg-brand-purple/10 border border-brand-purple/20 text-brand-purple font-bold text-lg flex items-center justify-center mx-auto mb-4">2</div>
@@ -310,13 +313,6 @@
       // Detect social platform for badge styling
       function detectPlatform(url) {
         const lower = url.toLowerCase();
-        if (lower.includes('youtube.com') || lower.includes('youtu.be')) {
-          return {
-            label: 'YouTube',
-            icon: 'fa-brands fa-youtube',
-            classes: 'bg-red-500/15 text-red-400 border border-red-500/30'
-          };
-        }
         if (lower.includes('tiktok.com')) {
           return {
             label: 'TikTok',
@@ -336,6 +332,20 @@
             label: 'X / Twitter',
             icon: 'fa-brands fa-x-twitter',
             classes: 'bg-sky-500/15 text-sky-400 border border-sky-500/30'
+          };
+        }
+        if (lower.includes('pinterest.com') || lower.includes('pin.it')) {
+          return {
+            label: 'Pinterest',
+            icon: 'fa-brands fa-pinterest',
+            classes: 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+          };
+        }
+        if (lower.includes('facebook.com') || lower.includes('fb.watch')) {
+          return {
+            label: 'Facebook',
+            icon: 'fa-brands fa-facebook',
+            classes: 'bg-blue-500/15 text-blue-400 border border-blue-500/30'
           };
         }
         return {

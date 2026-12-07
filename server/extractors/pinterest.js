@@ -27,7 +27,7 @@ function formatDuration(seconds) {
   return `${mins}:${secs.toString().padStart(2, '0')}`;
 }
 
-async function extractYouTube(url) {
+async function extractPinterest(url) {
   try {
     const cookiesPath = getCookiesFilePath();
 
@@ -36,7 +36,10 @@ async function extractYouTube(url) {
       noCheckCertificates: true,
       noWarnings: true,
       noPlaylist: true,
-      preferFreeFormats: true
+      addHeader: [
+        'referer:https://www.pinterest.com/',
+        'user-agent:Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36'
+      ]
     };
 
     if (cookiesPath) {
@@ -49,41 +52,31 @@ async function extractYouTube(url) {
     const formats = info.formats || [];
     const seenHeights = new Set();
 
-    // 1. Direct combined video + audio MP4 streams
     formats
-      .filter(f => f.ext === 'mp4' && f.url && f.vcodec !== 'none' && f.acodec !== 'none' && f.height)
-      .sort((a, b) => b.height - a.height)
+      .filter(f => f.ext === 'mp4' && f.url && f.vcodec !== 'none')
+      .sort((a, b) => (b.height || 0) - (a.height || 0))
       .forEach(f => {
-        if (!seenHeights.has(f.height)) {
-          seenHeights.add(f.height);
+        const resolutionKey = f.height || 'HD';
+        if (!seenHeights.has(resolutionKey)) {
+          seenHeights.add(resolutionKey);
           links.push({
-            quality: `${f.height}p (HD)`,
-            height: f.height,
+            quality: f.height ? `${f.height}p (HD)` : 'HD Video',
+            height: f.height || null,
             format: 'mp4',
             url: f.url
           });
         }
       });
 
-    // 2. Fallback to video-only MP4 streams if no combined stream is returned
-    if (links.length === 0) {
-      formats
-        .filter(f => f.ext === 'mp4' && f.url && f.vcodec !== 'none' && f.height >= 360)
-        .sort((a, b) => b.height - a.height)
-        .forEach(f => {
-          if (!seenHeights.has(f.height)) {
-            seenHeights.add(f.height);
-            links.push({
-              quality: `${f.height}p (Video)`,
-              height: f.height,
-              format: 'mp4',
-              url: f.url
-            });
-          }
-        });
+    if (links.length === 0 && info.url) {
+      links.push({
+        quality: 'HD Video',
+        height: null,
+        format: 'mp4',
+        url: info.url
+      });
     }
 
-    // 3. Audio-only stream
     const audioFormat = formats.find(f => f.acodec !== 'none' && f.vcodec === 'none' && f.url);
     if (audioFormat) {
       links.push({
@@ -94,17 +87,22 @@ async function extractYouTube(url) {
       });
     }
 
+    const cleanTitle = (info.title || info.description || 'Pinterest_Video')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .substring(0, 80);
+
     return {
       success: true,
-      title: info.title || 'YouTube Video',
+      title: cleanTitle || 'Pinterest_Video',
       thumbnail: info.thumbnail || '',
       duration: formatDuration(info.duration),
       links
     };
   } catch (err) {
-    console.error('[YouTube Engine Error]:', err.stderr || err.shortMessage || err.message || err);
-    throw new Error('Failed to extract YouTube stream. Please verify the URL is correct and public.');
+    console.error('[Pinterest Engine Error]:', err.stderr || err.shortMessage || err.message || err);
+    throw new Error('Failed to extract Pinterest video. Make sure the pin is public and contains a video.');
   }
 }
 
-module.exports = { extractYouTube };
+module.exports = { extractPinterest };

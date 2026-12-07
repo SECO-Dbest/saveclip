@@ -10,10 +10,11 @@ const fs = require('fs');
 const { spawn } = require('child_process');
 const rateLimit = require('express-rate-limit');
 const { getCookiesFilePath } = require('./cookies');
-const { extractYouTube } = require('./extractors/youtube');
 const { extractTikTok } = require('./extractors/tiktok');
 const { extractInstagram } = require('./extractors/instagram');
 const { extractTwitter } = require('./extractors/twitter');
+const { extractPinterest } = require('./extractors/pinterest');
+const { extractFacebook } = require('./extractors/facebook');
 
 const app = express();
 
@@ -112,18 +113,24 @@ app.post('/api/extract', extractLimiter, async (req, res) => {
   }
 
   try {
+    const lowerUrl = url.toLowerCase();
     let data;
 
-    if (url.includes('youtube.com') || url.includes('youtu.be')) {
-      data = await extractYouTube(url);
-    } else if (url.includes('tiktok.com')) {
+    if (lowerUrl.includes('tiktok.com')) {
       data = await extractTikTok(url);
-    } else if (url.includes('instagram.com')) {
+    } else if (lowerUrl.includes('instagram.com')) {
       data = await extractInstagram(url);
-    } else if (url.includes('twitter.com') || url.includes('x.com')) {
+    } else if (lowerUrl.includes('twitter.com') || lowerUrl.includes('x.com')) {
       data = await extractTwitter(url);
+    } else if (lowerUrl.includes('pinterest.com') || lowerUrl.includes('pin.it')) {
+      data = await extractPinterest(url);
+    } else if (lowerUrl.includes('facebook.com') || lowerUrl.includes('fb.watch')) {
+      data = await extractFacebook(url);
     } else {
-      return res.status(400).json({ success: false, error: 'Unsupported platform URL.' });
+      return res.status(400).json({
+        success: false,
+        error: 'Unsupported platform URL. Supported platforms: TikTok, Instagram, X/Twitter, Pinterest, and Facebook.'
+      });
     }
 
     return res.json(data);
