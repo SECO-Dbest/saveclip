@@ -163,11 +163,11 @@ app.get('/api/download', (req, res) => {
   const qualityTag = ext === 'mp4' && hasValidHeight ? `_${parsedHeight}p` : '';
   const filename = `${safeTitle}${qualityTag}.${ext}`;
 
-  let formatSelector = 'best';
+  let formatSelector = 'best*/best';
   if (ext === 'mp3') {
     formatSelector = 'bestaudio/best';
   } else if (hasValidHeight) {
-    formatSelector = `best[height<=${parsedHeight}]/best`;
+    formatSelector = `best*[height<=${parsedHeight}]/best[height<=${parsedHeight}]/best*/best`;
   }
 
   const ytDlpPath = getYtDlpPath();
