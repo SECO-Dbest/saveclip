@@ -74,27 +74,48 @@
     </div>
   </header>
 
-  <!-- Top Banner Ad -->
+  <!-- Top Banner Ad (320x50 Mobile / 728x90 Desktop) -->
   <div class="max-w-7xl mx-auto px-4 w-full mt-4">
-    <div class="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg p-2 text-center min-h-[66px] md:min-h-[110px] flex flex-col items-center justify-center relative overflow-hidden">
+    <div class="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg p-2 text-center min-h-[76px] md:min-h-[110px] flex flex-col items-center justify-center relative overflow-hidden">
       <span class="text-[10px] uppercase tracking-widest text-zinc-600 font-semibold mb-1">Advertisement</span>
-      <!-- Desktop 728x90_1 Adsterra Unit -->
-      <div class="hidden md:flex items-center justify-center w-[728px] h-[90px] overflow-hidden rounded bg-zinc-900">
-        <script>
-          atOptions = {
-            'key' : 'cd5d4697db5efe735e9bda012c92d54f',
-            'format' : 'iframe',
-            'height' : 90,
-            'width' : 728,
-            'params' : {}
-          };
-        </script>
-        <script data-cfasync="false" src="https://bicea.org/22/cd5d4697db5efe735e9bda012c92d54f"></script>
-      </div>
-      <!-- Mobile Header Placeholder -->
-      <div class="flex md:hidden items-center justify-center w-full max-w-[320px] h-[50px] bg-zinc-900 border border-zinc-800 rounded text-xs text-zinc-500 overflow-hidden">
-        SaveClip HD Downloader
-      </div>
+      <div id="topBannerSlot" class="w-full flex items-center justify-center overflow-hidden"></div>
+      <script>
+        (function () {
+          var slot = document.getElementById('topBannerSlot');
+          if (!slot) return;
+          var isDesktop = window.innerWidth >= 768;
+
+          var box = document.createElement('div');
+          box.className = isDesktop
+            ? 'flex items-center justify-center w-[728px] h-[90px] overflow-hidden rounded bg-zinc-900'
+            : 'flex items-center justify-center w-[320px] h-[50px] overflow-hidden rounded bg-zinc-900';
+          slot.appendChild(box);
+
+          window.atOptions = isDesktop
+            ? {
+                key: 'cd5d4697db5efe735e9bda012c92d54f',
+                format: 'iframe',
+                height: 90,
+                width: 728,
+                params: {}
+              }
+            : {
+                key: '4777acd2ed562b800fbf3cb36e2f7608',
+                format: 'iframe',
+                height: 50,
+                width: 320,
+                params: {}
+              };
+
+          var script = document.createElement('script');
+          script.async = true;
+          script.setAttribute('data-cfasync', 'false');
+          script.src = isDesktop
+            ? 'https://bicea.org/22/cd5d4697db5efe735e9bda012c92d54f'
+            : 'https://bicea.org/22/4777acd2ed562b800fbf3cb36e2f7608';
+          box.appendChild(script);
+        })();
+      </script>
     </div>
   </div>
 
