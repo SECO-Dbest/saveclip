@@ -81,22 +81,10 @@
       <div id="topBannerSlot" class="w-full flex items-center justify-center overflow-hidden"></div>
       <script>
         (function () {
-          function markTopDone() {
-            window.__topBannerDone = true;
-            if (typeof window.__onTopBannerFinished === 'function') {
-              var cb = window.__onTopBannerFinished;
-              window.__onTopBannerFinished = null;
-              cb();
-            }
-          }
-
           var slot = document.getElementById('topBannerSlot');
-          if (!slot) {
-            markTopDone();
-            return;
-          }
-
+          if (!slot) return;
           var isDesktop = window.innerWidth >= 768;
+
           var box = document.createElement('div');
           box.className = isDesktop
             ? 'flex items-center justify-center w-[728px] h-[90px] overflow-hidden rounded bg-zinc-900'
@@ -120,14 +108,11 @@
               };
 
           var script = document.createElement('script');
-          script.async = false;
+          script.async = true;
           script.setAttribute('data-cfasync', 'false');
           script.src = isDesktop
             ? 'https://bicea.org/22/cd5d4697db5efe735e9bda012c92d54f'
             : 'https://bicea.org/22/4777acd2ed562b800fbf3cb36e2f7608';
-          script.addEventListener('load', markTopDone);
-          script.addEventListener('error', markTopDone);
-          window.__topBannerScript = script;
           box.appendChild(script);
         })();
       </script>
@@ -331,30 +316,19 @@
       var slot = document.getElementById('bottomBannerSlot');
       if (!slot) return;
 
-      function mountBottomBanner() {
-        if (slot.dataset.loaded === 'true') return;
-        slot.dataset.loaded = 'true';
+      window.atOptions = {
+        key: '3b56cc0379d92ee814c4f4f178b35b03',
+        format: 'iframe',
+        height: 60,
+        width: 468,
+        params: {}
+      };
 
-        window.atOptions = {
-          key: '3b56cc0379d92ee814c4f4f178b35b03',
-          format: 'iframe',
-          height: 60,
-          width: 468,
-          params: {}
-        };
-
-        var script = document.createElement('script');
-        script.async = false;
-        script.setAttribute('data-cfasync', 'false');
-        script.src = 'https://bicea.org/22/3b56cc0379d92ee814c4f4f178b35b03';
-        slot.appendChild(script);
-      }
-
-      if (window.__topBannerDone) {
-        mountBottomBanner();
-      } else {
-        window.__onTopBannerFinished = mountBottomBanner;
-      }
+      var script = document.createElement('script');
+      script.async = true;
+      script.setAttribute('data-cfasync', 'false');
+      script.src = 'https://bicea.org/22/3b56cc0379d92ee814c4f4f178b35b03';
+      slot.appendChild(script);
     })();
   </script>
 
