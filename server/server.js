@@ -161,10 +161,10 @@ app.get('/api/download', (req, res) => {
   const parsedHeight = parseInt(height, 10);
   const hasValidHeight = !Number.isNaN(parsedHeight) && parsedHeight > 0 && parsedHeight <= 4320;
 
-  const safeTitle = (title || 'SaveClip_Video')
+  const safeTitle = (title || 'Socials_Video_Downloader')
     .replace(/[^a-zA-Z0-9_\-\s]/g, '')
     .trim()
-    .substring(0, 60) || 'SaveClip_Video';
+    .substring(0, 60) || 'Socials_Video_Downloader';
 
   const ext = format === 'mp3' ? 'mp3' : 'mp4';
   const qualityTag = ext === 'mp4' && hasValidHeight ? `_${parsedHeight}p` : '';
@@ -237,10 +237,10 @@ app.get('/api/download', (req, res) => {
 // Start Server
 const server = app.listen(PORT, () => {
   const activeCookies = getCookiesFilePath();
-  console.log(`[SaveClip Server] Running on http://localhost:${PORT} (${process.env.NODE_ENV || 'development'})`);
-  console.log(`[SaveClip Server] CORS Origin: ${CORS_ORIGIN} | Rate Limit: ${RATE_LIMIT_MAX_REQUESTS} req / ${RATE_LIMIT_WINDOW_MS / 1000}s`);
-  console.log(`[SaveClip Server] Cookies file: ${activeCookies ? 'Loaded' : 'Not configured (public mode)'}`);
-  console.log(`[SaveClip Server] yt-dlp binary: ${getYtDlpPath()}`);
+  console.log(`[Socials Video Downloader] Running on http://localhost:${PORT} (${process.env.NODE_ENV || 'development'})`);
+  console.log(`[Socials Video Downloader] CORS Origin: ${CORS_ORIGIN} | Rate Limit: ${RATE_LIMIT_MAX_REQUESTS} req / ${RATE_LIMIT_WINDOW_MS / 1000}s`);
+  console.log(`[Socials Video Downloader] Cookies file: ${activeCookies ? 'Loaded' : 'Not configured (public mode)'}`);
+  console.log(`[Socials Video Downloader] yt-dlp binary: ${getYtDlpPath()}`);
 });
 
 // Clean Shutdown (closes active connections safely when stopping or redeploying)
@@ -250,20 +250,20 @@ function gracefulShutdown(signal) {
   if (isShuttingDown) return;
   isShuttingDown = true;
 
-  console.log(`\n[SaveClip Server] ${signal} received. Closing server...`);
+  console.log(`\n[Socials Video Downloader] ${signal} received. Closing server...`);
 
   server.close((err) => {
     if (err) {
-      console.error('[SaveClip Server] Error during shutdown:', err);
+      console.error('[Socials Video Downloader] Error during shutdown:', err);
       process.exit(1);
     }
-    console.log('[SaveClip Server] Closed cleanly.');
+    console.log('[Socials Video Downloader] Closed cleanly.');
     process.exit(0);
   });
 
   // Safety timer: force exit after 10 seconds if a download stream stays open
   setTimeout(() => {
-    console.error('[SaveClip Server] Force closing remaining connections.');
+    console.error('[Socials Video Downloader] Force closing remaining connections.');
     process.exit(1);
   }, 10000).unref();
 }
