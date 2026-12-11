@@ -24,7 +24,7 @@ const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
 const RATE_LIMIT_WINDOW_MS = parseInt(process.env.RATE_LIMIT_WINDOW_MS, 10) || 15 * 60 * 1000; // 15 minutes
 const RATE_LIMIT_MAX_REQUESTS = parseInt(process.env.RATE_LIMIT_MAX_REQUESTS, 10) || 60;
 
-// Security Headers (Configured for Tailwind CDN, Font Awesome, Inline Script, Remote Thumbnails, and Ads)
+// Security Headers (Configured for Tailwind CDN, Font Awesome, Inline Script, Remote Thumbnails, and Adsterra)
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
@@ -35,18 +35,14 @@ app.use(
           "'self'",
           "'unsafe-inline'",
           'https://cdn.tailwindcss.com',
-          'https://pagead2.googlesyndication.com',
-          'https://www.googletagmanager.com'
+          'https://bicea.org',
+          'https:'
         ],
-        frameSrc: [
-          "'self'",
-          'https://googleads.g.doubleclick.net',
-          'https://tpc.googlesyndication.com'
-        ],
+        frameSrc: ["'self'", 'https:'],
         styleSrc: ["'self'", "'unsafe-inline'", 'https://cdnjs.cloudflare.com'],
         fontSrc: ["'self'", 'https://cdnjs.cloudflare.com', 'data:'],
         imgSrc: ["'self'", 'data:', 'https:'],
-        connectSrc: ["'self'", 'https://pagead2.googlesyndication.com'],
+        connectSrc: ["'self'", 'https:'],
         objectSrc: ["'none'"],
         baseUri: ["'self'"],
         formAction: ["'self'"]
