@@ -74,15 +74,26 @@
     </div>
   </header>
 
-  <!-- Top Banner Ad Placeholder -->
+  <!-- Top Banner Ad -->
   <div class="max-w-7xl mx-auto px-4 w-full mt-4">
-    <div class="w-full bg-zinc-900/50 border border-dashed border-zinc-800 rounded-lg p-2 text-center min-h-[90px] flex flex-col items-center justify-center relative overflow-hidden group">
+    <div class="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg p-2 text-center min-h-[66px] md:min-h-[110px] flex flex-col items-center justify-center relative overflow-hidden">
       <span class="text-[10px] uppercase tracking-widest text-zinc-600 font-semibold mb-1">Advertisement</span>
-      <div class="hidden md:flex items-center justify-center w-[728px] h-[90px] bg-zinc-900 border border-zinc-800 rounded text-xs text-zinc-500">
-        Desktop Header Ad Unit (728x90) — Place Google AdSense / PropellerAds Code Here
+      <!-- Desktop 728x90_1 Adsterra Unit -->
+      <div class="hidden md:flex items-center justify-center w-[728px] h-[90px] overflow-hidden rounded bg-zinc-900">
+        <script>
+          atOptions = {
+            'key' : 'cd5d4697db5efe735e9bda012c92d54f',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bicea.org/22/cd5d4697db5efe735e9bda012c92d54f"></script>
       </div>
-      <div class="flex md:hidden items-center justify-center w-[320px] h-[50px] bg-zinc-900 border border-zinc-800 rounded text-xs text-zinc-500">
-        Mobile Banner Ad (320x50)
+      <!-- Mobile Banner Placeholder -->
+      <div class="flex md:hidden items-center justify-center w-full max-w-[320px] h-[50px] bg-zinc-900 border border-zinc-800 rounded text-xs text-zinc-500 overflow-hidden">
+        Mobile Banner Ad Slot
       </div>
     </div>
   </div>
@@ -177,7 +188,7 @@
         </div>
 
         <!-- Contextual Square Ad Slot (1 Column) -->
-        <div class="lg:col-span-1 glass-card rounded-2xl p-4 border border-dashed border-zinc-800 flex flex-col items-center justify-center min-h-[280px]">
+        <div class="lg:col-span-1 glass-card rounded-2xl p-4 border border-dashed border-zinc-800 flex flex-col items-center justify-center min-h-[280px] overflow-hidden">
           <span class="text-[10px] uppercase tracking-widest text-zinc-600 font-semibold mb-2">Advertisement</span>
           <div class="w-[250px] h-[250px] bg-zinc-900 border border-zinc-800 rounded flex items-center justify-center text-xs text-zinc-500 text-center p-4">
             Contextual Ad Unit<br>(300x250 Square)<br>High Conversion Placement
@@ -271,7 +282,7 @@
   <div id="anchorAd" class="fixed bottom-0 inset-x-0 z-50 bg-zinc-950/95 border-t border-zinc-800 p-2 shadow-2xl transition-transform duration-300">
     <div class="max-w-7xl mx-auto flex items-center justify-between px-4">
       <div class="flex-1 flex justify-center">
-        <div class="h-12 w-full max-w-md bg-zinc-900 border border-dashed border-zinc-700 rounded flex items-center justify-center text-xs text-zinc-400">
+        <div class="h-12 w-full max-w-md bg-zinc-900 border border-dashed border-zinc-700 rounded flex items-center justify-center text-xs text-zinc-400 overflow-hidden">
           Bottom Sticky Anchor Ad Unit (320x50 / 728x90)
         </div>
       </div>
