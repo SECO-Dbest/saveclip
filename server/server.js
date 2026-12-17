@@ -103,6 +103,11 @@ app.get('/twitter-downloader', (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'twitter-downloader.html'));
 });
 
+// Dedicated SEO Landing Page for Pinterest
+app.get('/pinterest-downloader', (req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'pinterest-downloader.html'));
+});
+
 
 app.use(express.static(PUBLIC_DIR));
 
