@@ -23,8 +23,9 @@ const PORT = parseInt(process.env.PORT, 10) || 3000;
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
 const RATE_LIMIT_WINDOW_MS = parseInt(process.env.RATE_LIMIT_WINDOW_MS, 10) || 15 * 60 * 1000; // 15 minutes
 const RATE_LIMIT_MAX_REQUESTS = parseInt(process.env.RATE_LIMIT_MAX_REQUESTS, 10) || 60;
+const PUBLIC_DIR = path.join(__dirname, '../public');
 
-// Security Headers (Configured for Tailwind CDN, Font Awesome, Inline Script, Remote Thumbnails, and Adsterra)
+// Security Headers (Configured for Tailwind CDN, Font Awesome, Inline Script, Remote Thumbnails, Adsterra, and Monetag)
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
@@ -34,15 +35,28 @@ app.use(
         scriptSrc: [
           "'self'",
           "'unsafe-inline'",
+          'https://5gvci.com',
+          'https://nap5k.com',
           'https://cdn.tailwindcss.com',
           'https://bicea.org',
           'https:'
         ],
-        frameSrc: ["'self'", 'https:'],
+        workerSrc: ["'self'", 'blob:'],
+        frameSrc: [
+          "'self'",
+          'https://5gvci.com',
+          'https://nap5k.com',
+          'https:'
+        ],
         styleSrc: ["'self'", "'unsafe-inline'", 'https://cdnjs.cloudflare.com'],
         fontSrc: ["'self'", 'https://cdnjs.cloudflare.com', 'data:'],
-        imgSrc: ["'self'", 'data:', 'https:'],
-        connectSrc: ["'self'", 'https:'],
+        imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
+        connectSrc: [
+          "'self'",
+          'https://5gvci.com',
+          'https://nap5k.com',
+          'https:'
+        ],
         objectSrc: ["'none'"],
         baseUri: ["'self'"],
         formAction: ["'self'"]
@@ -61,7 +75,20 @@ const corsOptions = {
 // Middleware
 app.use(cors(corsOptions));
 app.use(express.json());
-app.use(express.static(path.join(__dirname, '../public')));
+
+// Serve Service Worker (e.g. Monetag Push Notifications sw.js) cleanly from /sw.js
+app.get('/sw.js', (req, res) => {
+  const swPath = path.join(PUBLIC_DIR, 'sw.js');
+  if (!fs.existsSync(swPath)) {
+    return res.status(404).type('text/plain').send('Service worker not found');
+  }
+  res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+  res.setHeader('Service-Worker-Allowed', '/');
+  res.setHeader('Cache-Control', 'no-cache');
+  return res.sendFile(swPath);
+});
+
+app.use(express.static(PUBLIC_DIR));
 
 // Rate limiter for extraction endpoint
 const extractLimiter = rateLimit({
