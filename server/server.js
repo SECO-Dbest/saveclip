@@ -88,6 +88,11 @@ app.get('/sw.js', (req, res) => {
   return res.sendFile(swPath);
 });
 
+// Dedicated SEO Landing Page for TikTok
+app.get('/tiktok-downloader', (req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'tiktok-downloader.html'));
+});
+
 app.use(express.static(PUBLIC_DIR));
 
 // Rate limiter for extraction endpoint
