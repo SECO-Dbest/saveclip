@@ -108,6 +108,11 @@ app.get('/pinterest-downloader', (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'pinterest-downloader.html'));
 });
 
+// Dedicated SEO Landing Page for Facebook
+app.get('/facebook-downloader', (req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'facebook-downloader.html'));
+});
+
 
 app.use(express.static(PUBLIC_DIR));
 
