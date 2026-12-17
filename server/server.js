@@ -98,6 +98,11 @@ app.get('/instagram-downloader', (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'instagram-downloader.html'));
 });
 
+// Dedicated SEO Landing Page for X / Twitter
+app.get('/twitter-downloader', (req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'twitter-downloader.html'));
+});
+
 
 app.use(express.static(PUBLIC_DIR));
 
