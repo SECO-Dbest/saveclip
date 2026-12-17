@@ -93,6 +93,12 @@ app.get('/tiktok-downloader', (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'tiktok-downloader.html'));
 });
 
+// Dedicated SEO Landing Page for Instagram
+app.get('/instagram-downloader', (req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'instagram-downloader.html'));
+});
+
+
 app.use(express.static(PUBLIC_DIR));
 
 // Rate limiter for extraction endpoint
